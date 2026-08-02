@@ -1,7 +1,7 @@
 # 📍 AGENT_STATE.md
 
 ## Current Status
-- Branch `facebook-sdk-media` active — tasks 1, 2, 3 & Refactor completed (2026-08-02)
+- Branch `facebook-sdk-post` active — tasks 1, 2, 3, 4 & Refactor completed (2026-08-02)
 
 ---
 
@@ -36,13 +36,28 @@
     - [x] Note: Spec (Section 2.2) does NOT define `uploadVideo`. Only `uploadPhoto` is in scope.
 
 
-- [ ] **4. Code facebook.post**
-    - [ ] `facebook.post.publishPhotoPost` (Ref: `specs/facebook-sdk-spec.md#23-post-module`)
-    - [ ] Unit Test (`tests/post/publishPhotoPost.test.ts`)
-    - [ ] `facebook.post.getPostList`
-    - [ ] Unit Test (`tests/post/getPostList.test.ts`)
-    - [ ] `facebook.post.updatePost`
-    - [ ] Unit Test (`tests/post/updatePost.test.ts`)
+- [x] **4. Code facebook.post** (Completed on 2026-08-02, branch: `facebook-sdk-post`)
+    - [x] `facebook.post.publishPhotoPost` (Ref: `specs/facebook-sdk-spec.md#23-post-module`)
+        - [x] Types → `src/types/facebook.types.ts` (`PublishPhotoPostParams`, `PublishPhotoPostResult`, `PostLocation`)
+        - [x] Helpers → `src/helpers/FacebookPostHelper.ts`
+            - [x] `buildPublishPhotoPostUrl` — URL builder for `/{pageId}/feed`
+            - [x] `validateMediaIds` — 1–10 element count validation
+            - [x] `validatePublishedAt` — ISO 8601, ≥ 10 min in future
+        - [x] Implementation → `src/services/FacebookPostService.ts` (`publishPhotoPost`)
+        - [x] Unit Test → `tests/post/publishPhotoPost.test.ts`
+    - [x] `facebook.post.getPostList`
+        - [x] Types → `src/types/facebook.types.ts` (`GetPostListParams`, `GetPostListResult`, `Post`)
+        - [x] Helpers → `src/helpers/FacebookPostHelper.ts`
+            - [x] `buildGetPostListUrl` — URL builder for `/{pageId}/posts`
+            - [x] `resolvePostLimit` — clamp [1, 100] with WARNING log
+        - [x] Implementation → `src/services/FacebookPostService.ts` (`getPostList`)
+        - [x] Unit Test → `tests/post/getPostList.test.ts`
+    - [x] `facebook.post.updatePost`
+        - [x] Types → `src/types/facebook.types.ts` (`UpdatePostParams`, `UpdatePostResult`)
+        - [x] Helpers → `src/helpers/FacebookPostHelper.ts`
+            - [x] `buildUpdatePostUrl` — URL builder for `/{postId}`
+        - [x] Implementation → `src/services/FacebookPostService.ts` (`updatePost`)
+        - [x] Unit Test → `tests/post/updatePost.test.ts`
 
 - [ ] **5. Code facebook.analytics**
     - [ ] `facebook.analytics.getPostInsights` (Ref: `specs/facebook-sdk-spec.md#24-analytics-module`)

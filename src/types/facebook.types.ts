@@ -156,6 +156,160 @@ export interface UploadPhotoResult {
 }
 
 // ---------------------------------------------------------------------------
+// Post module types (Section 2.3)
+// ---------------------------------------------------------------------------
+
+/**
+ * Optional location to attach to a post.
+ * The SDK does not validate the Place ID — API errors are mapped to `INVALID_PARAM`.
+ */
+export interface PostLocation {
+  /** Facebook Place ID. */
+  id: string;
+
+  /** Human-readable place name. */
+  name: string;
+}
+
+/**
+ * Parameters accepted by `publishPhotoPost`.
+ */
+export interface PublishPhotoPostParams {
+  /** Facebook Page ID where the post will be published. */
+  pageId: string;
+
+  /** Page access token with `pages_manage_posts` scope. */
+  accessToken: string;
+
+  /**
+   * Post body content including hashtags.
+   * Maximum 63,206 characters.
+   */
+  caption: string;
+
+  /**
+   * List of uploaded `mediaId` values from `uploadPhoto`.
+   * Must contain 1–10 elements.
+   */
+  mediaIds: string[];
+
+  /**
+   * ISO 8601 timestamp for scheduled publishing.
+   * Must be at least 10 minutes in the future.
+   * Set to `null` (or omit) to publish immediately.
+   *
+   * @default null
+   */
+  publishedAt?: string | null;
+
+  /**
+   * Optional location to attach to the post.
+   * The SDK does not validate the Place ID — API errors map to `INVALID_PARAM`.
+   */
+  location?: PostLocation;
+}
+
+/**
+ * Result returned by `publishPhotoPost`.
+ */
+export interface PublishPhotoPostResult {
+  /** Facebook post ID. */
+  postId: string;
+
+  /** Public URL of the published post. */
+  permalink: string;
+
+  /** Creation timestamp (ISO 8601). */
+  createdAt: string;
+}
+
+/**
+ * Parameters accepted by `getPostList`.
+ */
+export interface GetPostListParams {
+  /** Facebook Page ID whose posts to retrieve. */
+  pageId: string;
+
+  /** Page access token with `pages_read_engagement` scope. */
+  accessToken: string;
+
+  /**
+   * Maximum number of posts per request.
+   * Clamped to [1, 100] with a WARNING log if out of range.
+   *
+   * @default 20
+   */
+  limit?: number;
+
+  /**
+   * Pagination cursor from a previous response.
+   * An invalid or expired cursor causes an API error mapped to `INVALID_CURSOR`.
+   */
+  after?: string;
+}
+
+/**
+ * A single Facebook Page post as returned by the `/{pageId}/posts` endpoint.
+ */
+export interface Post {
+  /** Facebook post ID. */
+  postId: string;
+
+  /** Post body text (caption). */
+  caption: string;
+
+  /** List of photo URLs attached to the post. */
+  mediaUrls: string[];
+
+  /** Publish timestamp (ISO 8601). */
+  createdAt: string;
+
+  /** Public URL of the post. */
+  permalink: string;
+}
+
+/**
+ * Result returned by `getPostList`.
+ */
+export interface GetPostListResult {
+  /** List of posts retrieved from the Page. */
+  posts: Post[];
+
+  /** Pagination metadata for fetching subsequent pages. */
+  paging: {
+    /** URL to the next page of results, or `null` when there are no more. */
+    next: string | null;
+    /** Cursor to pass as `after` in the next request, or `null` when exhausted. */
+    after: string | null;
+  };
+}
+
+/**
+ * Parameters accepted by `updatePost`.
+ */
+export interface UpdatePostParams {
+  /** ID of the post to update. */
+  postId: string;
+
+  /** Page access token with `pages_manage_posts` scope. */
+  accessToken: string;
+
+  /**
+   * New caption content to replace the existing post caption.
+   * Must not be empty.
+   */
+  caption: string;
+}
+
+/**
+ * Result returned by `updatePost`.
+ */
+export interface UpdatePostResult {
+  /** `true` when the post was successfully updated. */
+  success: boolean;
+}
+
+// ---------------------------------------------------------------------------
 // Standardized error shape (Section 3)
 // ---------------------------------------------------------------------------
 

@@ -25,9 +25,9 @@ export { getOAuthUrl, exchangeToken } from './services/FacebookAuthService';
 export { uploadPhoto } from './services/FacebookMediaService';
 
 // ---------------------------------------------------------------------------
-// Post module (Task 4 — not yet implemented)
+// Post module
 // ---------------------------------------------------------------------------
-// export { publishPhotoPost, getPostList, updatePost } from './services/FacebookPostService';
+export { publishPhotoPost, getPostList, updatePost } from './services/FacebookPostService';
 
 // ---------------------------------------------------------------------------
 // Analytics module (Task 5 — not yet implemented)
@@ -44,6 +44,14 @@ export type {
   ExchangeTokenResult,
   UploadPhotoParams,
   UploadPhotoResult,
+  PostLocation,
+  PublishPhotoPostParams,
+  PublishPhotoPostResult,
+  GetPostListParams,
+  GetPostListResult,
+  Post,
+  UpdatePostParams,
+  UpdatePostResult,
   FacebookErrorCode,
   FacebookApiErrorShape,
 } from './types/facebook.types';
