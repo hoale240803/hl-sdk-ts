@@ -10,7 +10,8 @@
  *  - API version is reflected in the URL path
  */
 
-import { getOAuthUrl } from '../../src/services/FacebookService';
+import { getOAuthUrl } from '../../src/services/FacebookAuthService';
+
 import { FacebookConfig } from '../../src/types/facebook.types';
 
 // ---------------------------------------------------------------------------

@@ -12,7 +12,8 @@
  */
 
 import axios, { AxiosRequestConfig } from 'axios';
-import { exchangeToken } from '../../src/services/FacebookService';
+import { exchangeToken } from '../../src/services/FacebookAuthService';
+
 import { FacebookConfig } from '../../src/types/facebook.types';
 import { FacebookError } from '../../src/errors/FacebookError';
 
