@@ -1,0 +1,3 @@
+[submodule "hl-sdk-specs"]
+	path = hl-sdk-specs
+	url = https://github.com/hoale240803/hl-sdk-specs.git

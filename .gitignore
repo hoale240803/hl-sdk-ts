@@ -1,0 +1,29 @@
+# ── Submodule spec folder (external repo, không commit vào đây) ──────────────
+hl-sdk-specs/
+
+# ── Node.js ───────────────────────────────────────────────────────────────────
+node_modules/
+package-lock.json
+
+# ── TypeScript build output ───────────────────────────────────────────────────
+dist/
+build/
+*.js.map
+*.d.ts.map
+
+# ── Jest / test coverage ──────────────────────────────────────────────────────
+coverage/
+.jest-cache/
+
+# ── Environment / secrets (KHÔNG BAO GIỜ commit) ─────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── OS generated ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Editor temp files (riêng cline/cursor rules thì giữ lại vì là project config)
+*.swp
+*.swo

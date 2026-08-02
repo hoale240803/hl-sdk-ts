@@ -1,0 +1,94 @@
+/**
+ * @fileoverview Loads the Facebook SDK configuration from environment variables.
+ *
+ * Credentials are NEVER hardcoded here or in any other source file.
+ * All values are read from `process.env` at runtime.
+ *
+ * Required environment variables:
+ *   FACEBOOK_APP_ID          - Facebook App ID
+ *   FACEBOOK_APP_SECRET      - Facebook App Secret
+ *   FACEBOOK_REDIRECT_URI    - OAuth callback URI
+ *
+ * Optional environment variables:
+ *   FACEBOOK_API_VERSION     - Graph API version (default: "v19.0")
+ *   FACEBOOK_DEFAULT_SCOPES  - Comma-separated scopes (default: see below)
+ *   FACEBOOK_TIMEOUT_MS      - Request timeout in ms (default: 10000)
+ */
+
+import { FacebookConfig } from '../src/types/facebook.types';
+
+/** Default Graph API version used when FACEBOOK_API_VERSION is not set. */
+const DEFAULT_API_VERSION = 'v19.0';
+
+/** Default OAuth scopes used when FACEBOOK_DEFAULT_SCOPES is not set. */
+const DEFAULT_SCOPES = ['pages_manage_posts', 'pages_read_engagement'];
+
+/** Default HTTP timeout in milliseconds. */
+const DEFAULT_TIMEOUT_MS = 10_000;
+
+/**
+ * Reads a required environment variable.
+ * Throws a clear descriptive error if the variable is missing or empty.
+ *
+ * @param name - The name of the environment variable.
+ * @returns The non-empty string value of the variable.
+ * @throws {Error} When the variable is absent or blank.
+ */
+function requireEnv(name: string): string {
+  const value = process.env[name];
+  if (!value || value.trim() === '') {
+    throw new Error(
+      `Missing required environment variable: ${name}. ` +
+        'Set it before initialising the Facebook SDK.'
+    );
+  }
+  return value.trim();
+}
+
+/**
+ * Reads an optional environment variable and returns the fallback when absent.
+ *
+ * @param name     - The name of the environment variable.
+ * @param fallback - Value to use when the variable is absent or blank.
+ * @returns The environment variable value or the fallback.
+ */
+function optionalEnv(name: string, fallback: string): string {
+  const value = process.env[name];
+  return value && value.trim() !== '' ? value.trim() : fallback;
+}
+
+/**
+ * Builds and returns a `FacebookConfig` object sourced entirely from
+ * environment variables.  No credential is hardcoded in this file.
+ *
+ * @returns A fully populated `FacebookConfig`.
+ * @throws {Error} If any required environment variable is missing.
+ */
+export function loadFacebookConfig(): FacebookConfig {
+  const appId = requireEnv('FACEBOOK_APP_ID');
+  const appSecret = requireEnv('FACEBOOK_APP_SECRET');
+  const redirectUri = requireEnv('FACEBOOK_REDIRECT_URI');
+
+  const apiVersion = optionalEnv('FACEBOOK_API_VERSION', DEFAULT_API_VERSION);
+
+  const rawScopes = optionalEnv('FACEBOOK_DEFAULT_SCOPES', '');
+  const defaultScopes =
+    rawScopes !== ''
+      ? rawScopes.split(',').map((scope) => scope.trim()).filter(Boolean)
+      : DEFAULT_SCOPES;
+
+  const rawTimeout = optionalEnv('FACEBOOK_TIMEOUT_MS', String(DEFAULT_TIMEOUT_MS));
+  const timeout = Number(rawTimeout);
+  const resolvedTimeout = Number.isFinite(timeout) && timeout > 0
+    ? timeout
+    : DEFAULT_TIMEOUT_MS;
+
+  return {
+    appId,
+    appSecret,
+    redirectUri,
+    apiVersion,
+    defaultScopes,
+    timeout: resolvedTimeout,
+  };
+}
