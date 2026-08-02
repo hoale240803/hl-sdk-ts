@@ -30,9 +30,9 @@ export { uploadPhoto } from './services/FacebookMediaService';
 export { publishPhotoPost, getPostList, updatePost } from './services/FacebookPostService';
 
 // ---------------------------------------------------------------------------
-// Analytics module (Task 5 — not yet implemented)
+// Analytics module
 // ---------------------------------------------------------------------------
-// export { getPostInsights } from './services/FacebookAnalyticsService';
+export { getPostInsights } from './services/FacebookAnalyticsService';
 
 // ---------------------------------------------------------------------------
 // Types & errors (re-exported for consumers)
@@ -52,6 +52,8 @@ export type {
   Post,
   UpdatePostParams,
   UpdatePostResult,
+  GetPostInsightsParams,
+  GetPostInsightsResult,
   FacebookErrorCode,
   FacebookApiErrorShape,
 } from './types/facebook.types';

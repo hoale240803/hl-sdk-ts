@@ -310,6 +310,50 @@ export interface UpdatePostResult {
 }
 
 // ---------------------------------------------------------------------------
+// Analytics module types (Section 2.4)
+// ---------------------------------------------------------------------------
+
+/**
+ * Parameters accepted by `getPostInsights`.
+ */
+export interface GetPostInsightsParams {
+  /** Facebook post ID whose insights to retrieve. */
+  postId: string;
+
+  /** Page access token with `pages_read_engagement` scope. */
+  accessToken: string;
+
+  /**
+   * List of Graph API insight metric names to retrieve.
+   * When omitted or empty, the SDK uses the full default metric set:
+   * `post_impressions`, `post_engaged_users`,
+   * `post_reactions_by_type_total`, `post_clicks`.
+   */
+  metrics?: string[];
+}
+
+/**
+ * Result returned by `getPostInsights`.
+ * Normalized engagement metrics for a Facebook Page post.
+ */
+export interface GetPostInsightsResult {
+  /** Total impressions (`post_impressions`). */
+  views: number;
+
+  /** Total reactions (sum of `post_reactions_by_type_total`). */
+  likes: number;
+
+  /** Total comments (from `post_activity_by_action_type.comment` when available). */
+  comments: number;
+
+  /** Total shares (from `post_activity_by_action_type.share` when available). */
+  shares: number;
+
+  /** Unique users who saw the post (`post_impressions_unique`). */
+  reach: number;
+}
+
+// ---------------------------------------------------------------------------
 // Standardized error shape (Section 3)
 // ---------------------------------------------------------------------------
 

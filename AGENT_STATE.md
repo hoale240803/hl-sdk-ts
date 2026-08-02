@@ -1,7 +1,7 @@
 # 📍 AGENT_STATE.md
 
 ## Current Status
-- Branch `facebook-sdk-post` active — tasks 1, 2, 3, 4 & Refactor completed (2026-08-02)
+- Branch `facebook-sdk-analytics` active — tasks 1, 2, 3, 4, 5 & Refactor completed (2026-08-02)
 
 ---
 
@@ -59,22 +59,30 @@
         - [x] Implementation → `src/services/FacebookPostService.ts` (`updatePost`)
         - [x] Unit Test → `tests/post/updatePost.test.ts`
 
-- [ ] **5. Code facebook.analytics**
-    - [ ] `facebook.analytics.getPostInsights` (Ref: `specs/facebook-sdk-spec.md#24-analytics-module`)
-    - [ ]  Unit Test (`tests/analytics/getPostInsights.test.ts`)
+- [x] **5. Code facebook.analytics** (Completed on 2026-08-02, branch: `facebook-sdk-analytics`)
+    - [x] `facebook.analytics.getPostInsights` (Ref: `specs/facebook-sdk-spec.md#24-analytics-module`)
+        - [x] Types → `src/types/facebook.types.ts` (`GetPostInsightsParams`, `GetPostInsightsResult`)
+        - [x] Helpers → `src/helpers/FacebookAnalyticsHelper.ts`
+            - [x] `buildGetPostInsightsUrl` — URL builder for `/{postId}/insights`
+            - [x] `resolveInsightMetrics` — default metric set when metrics is empty/omitted
+            - [x] `mapInsightsResponse` — normalize raw insights data to SDK shape
+            - [x] `extractInvalidMetricName` — detect API invalid-metric rejections
+        - [x] Implementation → `src/services/FacebookAnalyticsService.ts` (`getPostInsights`)
+        - [x] Unit Test → `tests/analytics/getPostInsights.test.ts`
+
 
 - [x] **Refactor: Tách module files** (Completed on 2026-08-02, branch: `facebook-sdk-media`)
     - [x] **Helpers tách theo module:**
         - [x] `src/helpers/FacebookAuthHelper.ts` — `generateState`, `buildOAuthUrl`, `buildTokenUrl`, `buildLongLivedTokenUrl`
         - [x] `src/helpers/FacebookMediaHelper.ts` — `buildUploadPhotoUrl`, `validateImageFile`, `buildPhotoFormData`
         - [x] `src/helpers/FacebookErrorHelper.ts` — `mapApiErrorToFacebookError` (shared)
-        - [x] `src/helpers/FacebookPostHelper.ts` — placeholder (Task 4)
-        - [x] `src/helpers/FacebookAnalyticsHelper.ts` — placeholder (Task 5)
+        - [x] `src/helpers/FacebookPostHelper.ts` — `buildPublishPhotoPostUrl`, `buildGetPostListUrl`, `buildUpdatePostUrl`, validators
+        - [x] `src/helpers/FacebookAnalyticsHelper.ts` — `buildGetPostInsightsUrl`, `resolveInsightMetrics`, `mapInsightsResponse`
     - [x] **Services tách theo module:**
         - [x] `src/services/FacebookAuthService.ts` — `getOAuthUrl`, `exchangeToken`
         - [x] `src/services/FacebookMediaService.ts` — `uploadPhoto`
-        - [x] `src/services/FacebookPostService.ts` — placeholder (Task 4)
-        - [x] `src/services/FacebookAnalyticsService.ts` — placeholder (Task 5)
+        - [x] `src/services/FacebookPostService.ts` — `publishPhotoPost`, `getPostList`, `updatePost`
+        - [x] `src/services/FacebookAnalyticsService.ts` — `getPostInsights`
     - [x] `src/index.ts` — entry point re-export tất cả public API
     - [x] Tests updated: import từ service file đúng module
     - [x] `src/services/FacebookService.ts` đã xóa

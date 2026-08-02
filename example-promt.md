@@ -27,3 +27,18 @@ Yêu cầu:
 3. Unit Test: Viết unit test cho cả 3 functions trên tại thư mục `tests/post/`.
 4. Scope: Chỉ code đúng 3 functions trên và unit test liên quan, không viết code thừa ngoài phạm vi.
 5. Cập nhật State: Sau khi hoàn thành và tất cả test pass (`npm run test`), tick chọn [x] các task tương ứng trong `AGENT_STATE.md`.
+
+
+
+Task: Implement module facebook.analytics (getPostInsights) dựa trên @hl-sdk-specs/facebook-sdk-spec.md#24-analytics-module.
+
+Yêu cầu:
+1. Git branch: Tạo và chuyển sang branch `facebook-sdk-analytics` từ `main`.
+2. Tuân thủ 100% AGENT_RULES.md:
+   - Code logic chính nằm trong `src/services/FacebookAnalyticsService.ts` và helper tại `src/helpers/FacebookAnalyticsHelper.ts`.
+   - Có JSDoc đầy đủ, no magic code, linear flow.
+   - Credentials lấy từ `config/settings.ts`.
+   - Map lỗi theo bảng Standardized Errors (Section 3).
+3. Unit Test: Viết unit test cho cả function trên tại thư mục `tests/analytics/`.
+4. Scope: Chỉ code đúng 1 functions trên và unit test liên quan, không viết code thừa ngoài phạm vi.
+5. Cập nhật State: Sau khi hoàn thành và tất cả test pass (`npm run test`), tick chọn [x] các task tương ứng trong `AGENT_STATE.md`.
