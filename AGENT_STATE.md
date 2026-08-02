@@ -1,7 +1,7 @@
 # 📍 AGENT_STATE.md
 
 ## Current Status
-- Branch `facebook-sdk-media` active — tasks 1, 2 & 3 completed (2026-08-02)
+- Branch `facebook-sdk-media` active — tasks 1, 2, 3 & Refactor completed (2026-08-02)
 
 ---
 
@@ -48,3 +48,19 @@
     - [ ] `facebook.analytics.getPostInsights` (Ref: `specs/facebook-sdk-spec.md#24-analytics-module`)
     - [ ]  Unit Test (`tests/analytics/getPostInsights.test.ts`)
 
+- [x] **Refactor: Tách module files** (Completed on 2026-08-02, branch: `facebook-sdk-media`)
+    - [x] **Helpers tách theo module:**
+        - [x] `src/helpers/FacebookAuthHelper.ts` — `generateState`, `buildOAuthUrl`, `buildTokenUrl`, `buildLongLivedTokenUrl`
+        - [x] `src/helpers/FacebookMediaHelper.ts` — `buildUploadPhotoUrl`, `validateImageFile`, `buildPhotoFormData`
+        - [x] `src/helpers/FacebookErrorHelper.ts` — `mapApiErrorToFacebookError` (shared)
+        - [x] `src/helpers/FacebookPostHelper.ts` — placeholder (Task 4)
+        - [x] `src/helpers/FacebookAnalyticsHelper.ts` — placeholder (Task 5)
+    - [x] **Services tách theo module:**
+        - [x] `src/services/FacebookAuthService.ts` — `getOAuthUrl`, `exchangeToken`
+        - [x] `src/services/FacebookMediaService.ts` — `uploadPhoto`
+        - [x] `src/services/FacebookPostService.ts` — placeholder (Task 4)
+        - [x] `src/services/FacebookAnalyticsService.ts` — placeholder (Task 5)
+    - [x] `src/index.ts` — entry point re-export tất cả public API
+    - [x] Tests updated: import từ service file đúng module
+    - [x] `src/services/FacebookService.ts` đã xóa
+    - [x] `src/helpers/FacebookHelper.ts` đã xóa

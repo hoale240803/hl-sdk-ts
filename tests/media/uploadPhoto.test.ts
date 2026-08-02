@@ -18,7 +18,8 @@
  */
 
 import axios from 'axios';
-import { uploadPhoto } from '../../src/services/FacebookService';
+import { uploadPhoto } from '../../src/services/FacebookMediaService';
+
 import { FacebookConfig } from '../../src/types/facebook.types';
 import { FacebookError } from '../../src/errors/FacebookError';
 
