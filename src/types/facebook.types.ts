@@ -113,6 +113,49 @@ export interface ExchangeTokenResult {
 }
 
 // ---------------------------------------------------------------------------
+// Media module types (Section 2.2)
+// ---------------------------------------------------------------------------
+
+/**
+ * Parameters accepted by `uploadPhoto`.
+ */
+export interface UploadPhotoParams {
+  /** Facebook Page ID where the photo is uploaded. */
+  pageId: string;
+
+  /** Page access token with `pages_manage_posts` scope. */
+  accessToken: string;
+
+  /**
+   * Image file to upload.
+   * Must be `image/jpeg`, `image/png`, or `image/webp`.
+   * Must not exceed 4 MB.
+   */
+  imageFile: File | Blob;
+
+  /**
+   * Whether the photo is published immediately after upload.
+   * Per spec the SDK always forces this to `false` to prevent
+   * accidental standalone publication.
+   *
+   * @default false
+   */
+  published?: boolean;
+}
+
+/**
+ * Result returned by `uploadPhoto`.
+ */
+export interface UploadPhotoResult {
+  /**
+   * Facebook Photo ID.
+   * Use this value as an element in the `mediaIds` array when calling
+   * `publishPhotoPost` to attach the photo to a post.
+   */
+  mediaId: string;
+}
+
+// ---------------------------------------------------------------------------
 // Standardized error shape (Section 3)
 // ---------------------------------------------------------------------------
 

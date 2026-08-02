@@ -1,27 +1,39 @@
 # 📍 AGENT_STATE.md
 
 ## Current Status
-- NONE
+- Branch `facebook-sdk-media` active — tasks 1, 2 & 3 completed (2026-08-02)
 
 ---
 
 ## 📋 Task Checklist
 
-- [] **1. Khởi tạo bộ khung** (Completed on 2026-07-27)
-    - [] Folder structure (`services`, `helpers`, `types`, `errors`)
-    - [] Base Error class & Standardized Errors (`Section 3`)
+- [x] **1. Khởi tạo bộ khung** (Completed on 2026-08-02)
+    - [x] Folder structure (`services`, `helpers`, `types`, `errors`)
+    - [x] Base Error class & Standardized Errors (`Section 3`) → `src/errors/FacebookError.ts`
+    - [x] `package.json` + `tsconfig.json` bootstrap
+    - [x] `config/settings.ts` — credentials từ env vars, không hardcode
+    - [x] `.gitignore` — đầy đủ cho TS project
 
-- [] **2. Code facebook.auth**
-    - [] `facebook.auth.getOAuthUrl`
-        - [ ] Implementation (Ref: `specs/facebook-sdk-spec.md#21-auth-module`)[cite: 1]
-        - [ ] Unit Test (`tests/auth/getOAuthUrl.test.ts`)
-    - [] `facebook.auth.exchangeToken`
-        - [ ] Implementation (Ref: `specs/facebook-sdk-spec.md#21-auth-module`)[cite: 1]
-        - [ ] Unit Test (`tests/auth/exchangeToken.test.ts`)
+- [x] **2. Code facebook.auth** (Completed on 2026-08-02)
+    - [x] `facebook.auth.getOAuthUrl`
+        - [x] Implementation → `src/services/FacebookService.ts`
+        - [x] Helper (URL builder, state generator) → `src/helpers/FacebookHelper.ts`
+        - [x] Unit Test → `tests/auth/getOAuthUrl.test.ts` (13 tests passed)
+    - [x] `facebook.auth.exchangeToken`
+        - [x] Implementation → `src/services/FacebookService.ts`
+        - [x] Error mapper → `src/helpers/FacebookHelper.ts`
+        - [x] Unit Test → `tests/auth/exchangeToken.test.ts` (13 tests passed)
 
-- [ ] **3. Code facebook.media**
-    - [ ] `facebook.media.uploadPhoto` (Ref: `specs/facebook-sdk-spec.md#22-media-module`)
-    - [ ] Unit Test (`tests/media/uploadPhoto.test.ts`)
+- [x] **3. Code facebook.media** (Completed on 2026-08-02, branch: `facebook-sdk-media`)
+    - [x] `facebook.media.uploadPhoto` (Ref: `specs/facebook-sdk-spec.md#22-media-module`)
+        - [x] Types → `src/types/facebook.types.ts` (`UploadPhotoParams`, `UploadPhotoResult`)
+        - [x] Helpers → `src/helpers/FacebookHelper.ts`
+            - [x] `buildUploadPhotoUrl` — URL builder for `/{pageId}/photos`
+            - [x] `validateImageFile` — MIME type + size validation (pre-network guard)
+            - [x] `buildPhotoFormData` — multipart/form-data body builder (forces `published=false`)
+        - [x] Implementation → `src/services/FacebookService.ts` (`uploadPhoto`)
+        - [x] Unit Test → `tests/media/uploadPhoto.test.ts` (24 tests)
+    - [x] Note: Spec (Section 2.2) does NOT define `uploadVideo`. Only `uploadPhoto` is in scope.
 
 
 - [ ] **4. Code facebook.post**
@@ -35,3 +47,4 @@
 - [ ] **5. Code facebook.analytics**
     - [ ] `facebook.analytics.getPostInsights` (Ref: `specs/facebook-sdk-spec.md#24-analytics-module`)
     - [ ]  Unit Test (`tests/analytics/getPostInsights.test.ts`)
+
