@@ -1,27 +1,47 @@
 /**
- * @fileoverview Loads the Facebook SDK configuration from environment variables.
+ * @fileoverview Loads SDK configuration from environment variables.
  *
  * Credentials are NEVER hardcoded here or in any other source file.
  * All values are read from `process.env` at runtime.
  *
- * Required environment variables:
+ * Facebook required environment variables:
  *   FACEBOOK_APP_ID          - Facebook App ID
  *   FACEBOOK_APP_SECRET      - Facebook App Secret
  *   FACEBOOK_REDIRECT_URI    - OAuth callback URI
  *
- * Optional environment variables:
+ * Facebook optional environment variables:
  *   FACEBOOK_API_VERSION     - Graph API version (default: "v19.0")
  *   FACEBOOK_DEFAULT_SCOPES  - Comma-separated scopes (default: see below)
  *   FACEBOOK_TIMEOUT_MS      - Request timeout in ms (default: 10000)
+ *
+ * Instagram required environment variables:
+ *   INSTAGRAM_APP_ID         - Facebook App ID (Instagram uses the same OAuth app)
+ *   INSTAGRAM_APP_SECRET     - Facebook App Secret
+ *   INSTAGRAM_REDIRECT_URI   - OAuth callback URI
+ *
+ * Instagram optional environment variables:
+ *   INSTAGRAM_API_VERSION    - Graph API version (default: "v19.0")
+ *   INSTAGRAM_DEFAULT_SCOPES - Comma-separated scopes (default: see below)
+ *   INSTAGRAM_TIMEOUT_MS     - Request timeout in ms (default: 10000)
  */
 
 import { FacebookConfig } from '../src/types/facebook';
+import { InstagramConfig } from '../src/types/instagram';
 
 /** Default Graph API version used when FACEBOOK_API_VERSION is not set. */
 const DEFAULT_API_VERSION = 'v19.0';
 
 /** Default OAuth scopes used when FACEBOOK_DEFAULT_SCOPES is not set. */
 const DEFAULT_SCOPES = ['pages_manage_posts', 'pages_read_engagement'];
+
+/** Default Instagram OAuth scopes used when INSTAGRAM_DEFAULT_SCOPES is not set. */
+const DEFAULT_INSTAGRAM_SCOPES = [
+  'instagram_basic',
+  'instagram_content_publish',
+  'instagram_manage_insights',
+  'pages_show_list',
+  'pages_read_engagement',
+];
 
 /** Default HTTP timeout in milliseconds. */
 const DEFAULT_TIMEOUT_MS = 10_000;
@@ -78,6 +98,42 @@ export function loadFacebookConfig(): FacebookConfig {
       : DEFAULT_SCOPES;
 
   const rawTimeout = optionalEnv('FACEBOOK_TIMEOUT_MS', String(DEFAULT_TIMEOUT_MS));
+  const timeout = Number(rawTimeout);
+  const resolvedTimeout = Number.isFinite(timeout) && timeout > 0
+    ? timeout
+    : DEFAULT_TIMEOUT_MS;
+
+  return {
+    appId,
+    appSecret,
+    redirectUri,
+    apiVersion,
+    defaultScopes,
+    timeout: resolvedTimeout,
+  };
+}
+
+/**
+ * Builds and returns an `InstagramConfig` object sourced entirely from
+ * environment variables.  No credential is hardcoded in this file.
+ *
+ * @returns A fully populated `InstagramConfig`.
+ * @throws {Error} If any required environment variable is missing.
+ */
+export function loadInstagramConfig(): InstagramConfig {
+  const appId = requireEnv('INSTAGRAM_APP_ID');
+  const appSecret = requireEnv('INSTAGRAM_APP_SECRET');
+  const redirectUri = requireEnv('INSTAGRAM_REDIRECT_URI');
+
+  const apiVersion = optionalEnv('INSTAGRAM_API_VERSION', DEFAULT_API_VERSION);
+
+  const rawScopes = optionalEnv('INSTAGRAM_DEFAULT_SCOPES', '');
+  const defaultScopes =
+    rawScopes !== ''
+      ? rawScopes.split(',').map((scope) => scope.trim()).filter(Boolean)
+      : DEFAULT_INSTAGRAM_SCOPES;
+
+  const rawTimeout = optionalEnv('INSTAGRAM_TIMEOUT_MS', String(DEFAULT_TIMEOUT_MS));
   const timeout = Number(rawTimeout);
   const resolvedTimeout = Number.isFinite(timeout) && timeout > 0
     ? timeout

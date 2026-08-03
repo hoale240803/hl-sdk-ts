@@ -3,7 +3,14 @@
 // ---------------------------------------------------------------------------
 
 export * from './facebook';
-// export * from './instagram';   // uncomment when implemented
+export {
+  REQUIRED_PUBLISH_SCOPES,
+  generateState as generateInstagramState,
+  findMissingRequiredScopes,
+  buildOAuthUrl as buildInstagramOAuthUrl,
+  buildGetInstagramAccountUrl,
+  mapApiErrorToInstagramError,
+} from './instagram';
 // export * from './tiktok';      // uncomment when implemented
 // export * from './linkedin';    // uncomment when implemented
 // export * from './telegram';    // uncomment when implemented

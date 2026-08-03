@@ -1,1 +1,1 @@
-// TODO: Implement InstagramError
+export { InstagramError } from './InstagramError';

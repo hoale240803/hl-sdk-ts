@@ -11,10 +11,11 @@
  * Or cherry-pick by platform namespace:
  * @example
  * import { getOAuthUrl } from '@hl/facebook-sdk/services/facebook';
+ * import { getOAuthUrl as getInstagramOAuthUrl } from '@hl/facebook-sdk/services/instagram';
  */
 
 // ---------------------------------------------------------------------------
-// Services (auth, media, post, analytics)
+// Facebook services (auth, media, post, analytics)
 // ---------------------------------------------------------------------------
 export {
   getOAuthUrl,
@@ -25,6 +26,14 @@ export {
   updatePost,
   getPostInsights,
 } from './services/facebook';
+
+// ---------------------------------------------------------------------------
+// Instagram services (auth)
+// ---------------------------------------------------------------------------
+export {
+  getOAuthUrl as getInstagramOAuthUrl,
+  getInstagramAccountId,
+} from './services/instagram';
 
 // ---------------------------------------------------------------------------
 // Types & errors (re-exported for consumers)
@@ -50,4 +59,15 @@ export type {
   FacebookApiErrorShape,
 } from './types/facebook';
 
+export type {
+  InstagramConfig,
+  GetOAuthUrlParams as InstagramGetOAuthUrlParams,
+  OAuthUrlResult as InstagramOAuthUrlResult,
+  GetInstagramAccountIdParams,
+  GetInstagramAccountIdResult,
+  InstagramErrorCode,
+  InstagramApiErrorShape,
+} from './types/instagram';
+
 export { FacebookError } from './errors/facebook';
+export { InstagramError } from './errors/instagram';
