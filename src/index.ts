@@ -8,31 +8,23 @@
  * import { getOAuthUrl, exchangeToken } from '@hl/facebook-sdk';
  * import { uploadPhoto }               from '@hl/facebook-sdk';
  *
- * Or cherry-pick by module namespace:
+ * Or cherry-pick by platform namespace:
  * @example
- * import * as facebookAuth  from '@hl/facebook-sdk/services/FacebookAuthService';
- * import * as facebookMedia from '@hl/facebook-sdk/services/FacebookMediaService';
+ * import { getOAuthUrl } from '@hl/facebook-sdk/services/facebook';
  */
 
 // ---------------------------------------------------------------------------
-// Auth module
+// Services (auth, media, post, analytics)
 // ---------------------------------------------------------------------------
-export { getOAuthUrl, exchangeToken } from './services/FacebookAuthService';
-
-// ---------------------------------------------------------------------------
-// Media module
-// ---------------------------------------------------------------------------
-export { uploadPhoto } from './services/FacebookMediaService';
-
-// ---------------------------------------------------------------------------
-// Post module
-// ---------------------------------------------------------------------------
-export { publishPhotoPost, getPostList, updatePost } from './services/FacebookPostService';
-
-// ---------------------------------------------------------------------------
-// Analytics module
-// ---------------------------------------------------------------------------
-export { getPostInsights } from './services/FacebookAnalyticsService';
+export {
+  getOAuthUrl,
+  exchangeToken,
+  uploadPhoto,
+  publishPhotoPost,
+  getPostList,
+  updatePost,
+  getPostInsights,
+} from './services/facebook';
 
 // ---------------------------------------------------------------------------
 // Types & errors (re-exported for consumers)
@@ -56,6 +48,6 @@ export type {
   GetPostInsightsResult,
   FacebookErrorCode,
   FacebookApiErrorShape,
-} from './types/facebook.types';
+} from './types/facebook';
 
-export { FacebookError } from './errors/FacebookError';
+export { FacebookError } from './errors/facebook';

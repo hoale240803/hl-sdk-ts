@@ -1,0 +1,13 @@
+// ---------------------------------------------------------------------------
+// helpers/index.ts — barrel re-export for all platform helpers
+// ---------------------------------------------------------------------------
+
+export * from './facebook';
+// export * from './instagram';   // uncomment when implemented
+// export * from './tiktok';      // uncomment when implemented
+// export * from './linkedin';    // uncomment when implemented
+// export * from './telegram';    // uncomment when implemented
+// export * from './gmail';       // uncomment when implemented
+// export * from './google-sheet';// uncomment when implemented
+// export * from './google-auth'; // uncomment when implemented
+// export * from './gemini';      // uncomment when implemented

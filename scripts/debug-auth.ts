@@ -8,8 +8,8 @@
  * (xem file .vscode/launch.json để cấu hình debugger).
  */
 
-import { getOAuthUrl, exchangeToken } from '../src/services/FacebookService';
-import { FacebookConfig } from '../src/types/facebook.types';
+import { getOAuthUrl, exchangeToken } from '../src/services/facebook';
+import { FacebookConfig } from '../src/types/facebook';
 
 // ---------------------------------------------------------------------------
 // Config giả lập — KHÔNG dùng key thật ở đây

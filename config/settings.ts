@@ -15,7 +15,7 @@
  *   FACEBOOK_TIMEOUT_MS      - Request timeout in ms (default: 10000)
  */
 
-import { FacebookConfig } from '../src/types/facebook.types';
+import { FacebookConfig } from '../src/types/facebook';
 
 /** Default Graph API version used when FACEBOOK_API_VERSION is not set. */
 const DEFAULT_API_VERSION = 'v19.0';
