@@ -6,7 +6,6 @@
 - `npm run test -- --runInBand`: 12 suites, 191 tests passed
 - `tsc --noEmit`: green
 
----
 
 ## 📋 Task Checklist
 
@@ -22,7 +21,3 @@
     - [x] Dependency `googleapis@^144.0.0` added
     - [x] `npm run test:google-auth` — all green
     - [x] `npm run build` — all green
-
-- [x] **instagram.auth (getOAuthUrl, getInstagramAccountId)** *(prior)*
-    - [x] Branch `instagram-sdk-auth` from `main`
-    - [x] Full auth module + tests green
