@@ -1,9 +1,9 @@
 # 📍 AGENT_STATE.md
 
 ## Current Status
-- Branch `linkedin-sdk-auth` — LinkedIn auth module completed (2026-08-04)
-- Verification evidence: `npx jest --runInBand tests/linkedin/linkedin.auth.test.ts` → 1 suite passed, 8/8 tests passed
-- Verification evidence: `npx tsc --noEmit` → compile completed with no output
+- Branch `gemini-sdk-text` — Gemini generateText module implementation in progress (2026-08-04)
+- Previous: Branch `instagram-sdk-auth` — Instagram auth module completed (2026-08-03)
+- `npm run test`: 9 suites, 171 tests passed (pre-gemini baseline)
 
 ---
 
@@ -18,11 +18,18 @@
     - [x] `config/settings.ts` — loadLinkedInConfig from env vars
     - [x] `tests/linkedin/` — unit tests for LinkedIn auth flow
     - [x] Barrel exports wired (types/errors/helpers/services/index)
-    - [x] `npx jest --runInBand tests/linkedin/linkedin.auth.test.ts` — 8/8 tests passed
-    - [x] `npx tsc --noEmit` — compile clean
+    - [x] `npm run test` — all green
+    - [x] `npm run build` / `tsc --noEmit` — all green
 
----
-
-## Prior Status
-- Branch `instagram-sdk-auth` — Instagram auth module completed (2026-08-03)
-- `npm run test`: 9 suites, 171 tests passed
+- [/] **gemini.generateText**
+    - [x] Branch `gemini-sdk-text` from `main`
+    - [x] `src/types/gemini/` — GeminiConfig, GeminiCallOptions, IGeminiService, GeminiErrorCode
+    - [x] `src/errors/gemini/` — GeminiSdkError (base) + GeminiConfigError, GeminiAuthError, GeminiRateLimitError, GeminiEmptyResponseError, GeminiJsonParseError, GeminiApiError
+    - [x] `src/helpers/gemini/` — GeminiErrorHelper (mapGeminiApiError)
+    - [x] `src/services/gemini/` — generateText (linear flow per spec §2.1)
+    - [x] `config/settings.ts` — loadGeminiConfig from GEMINI_API_KEY env var
+    - [x] `tests/gemini/` — gemini.generateText.test.ts (config, happy path, empty response, error mapping, options override)
+    - [x] Barrel exports wired (types/errors/helpers/services/src/index.ts)
+    - [ ] `npm install @google/generative-ai` — **PENDING: run manually**
+    - [ ] `npm run test:gemini` — pending install
+    - [ ] `npm run build` — pending install

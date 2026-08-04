@@ -23,7 +23,7 @@
  *   INSTAGRAM_API_VERSION    - Graph API version (default: "v19.0")
  *   INSTAGRAM_DEFAULT_SCOPES - Comma-separated scopes (default: see below)
  *   INSTAGRAM_TIMEOUT_MS     - Request timeout in ms (default: 10000)
- *
+
  * Gemini required environment variables:
  *   GEMINI_API_KEY           - Google Gemini API key
  *
