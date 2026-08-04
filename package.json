@@ -9,6 +9,7 @@
     "test": "jest",
     "test:facebook": "jest tests/facebook/",
     "test:instagram": "jest tests/instagram/",
+    "test:linkedin": "jest tests/linkedin/",
     "test:google-auth": "jest tests/google-auth/"
   },
   "dependencies": {

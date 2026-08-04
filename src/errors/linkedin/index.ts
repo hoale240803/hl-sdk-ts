@@ -1,1 +1,1 @@
-// TODO: Implement LinkedInError
+export { LinkedInError } from './LinkedInError';

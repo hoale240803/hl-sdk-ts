@@ -36,6 +36,15 @@ export {
 } from './services/instagram';
 
 // ---------------------------------------------------------------------------
+// LinkedIn services (auth)
+// ---------------------------------------------------------------------------
+export {
+  getOAuthUrl as getLinkedInOAuthUrl,
+  exchangeToken as linkedinExchangeToken,
+  getProfile,
+} from './services/linkedin';
+
+// ---------------------------------------------------------------------------
 // Google Auth services (oauth)
 // ---------------------------------------------------------------------------
 export {
@@ -79,6 +88,16 @@ export type {
 } from './types/instagram';
 
 export type {
+  LinkedInConfig,
+  OAuthUrlResult as LinkedInOAuthUrlResult,
+  GetOAuthUrlParams as LinkedInGetOAuthUrlParams,
+  ExchangeTokenResult as LinkedInExchangeTokenResult,
+  GetProfileResult,
+  LinkedInErrorCode,
+  LinkedInApiErrorShape,
+} from './types/linkedin';
+
+export type {
   OAuth2Client,
   GoogleOAuthConfig,
   GoogleTokens,
@@ -89,4 +108,5 @@ export type {
 
 export { FacebookError } from './errors/facebook';
 export { InstagramError } from './errors/instagram';
+export { LinkedInError } from './errors/linkedin';
 export { GoogleAuthError } from './errors/google-auth';
