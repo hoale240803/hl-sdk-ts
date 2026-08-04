@@ -13,6 +13,13 @@ export type {
   InstagramApiErrorShape,
 } from './instagram';
 export type {
+  GeminiConfig,
+  GeminiCallOptions,
+  IGeminiService,
+  GeminiErrorCode,
+} from './gemini';
+
+export type {
   LinkedInConfig,
   OAuthUrlResult as LinkedInOAuthUrlResult,
   GetOAuthUrlParams as LinkedInGetOAuthUrlParams,

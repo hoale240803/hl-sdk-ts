@@ -23,10 +23,19 @@
  *   INSTAGRAM_API_VERSION    - Graph API version (default: "v19.0")
  *   INSTAGRAM_DEFAULT_SCOPES - Comma-separated scopes (default: see below)
  *   INSTAGRAM_TIMEOUT_MS     - Request timeout in ms (default: 10000)
+ *
+ * Gemini required environment variables:
+ *   GEMINI_API_KEY           - Google Gemini API key
+ *
+ * Gemini optional environment variables:
+ *   GEMINI_MODEL             - Model name (default: "gemini-2.5-flash-lite")
+ *   GEMINI_TEMPERATURE       - Sampling temperature 0.0–2.0 (default: model default)
+ *   GEMINI_MAX_OUTPUT_TOKENS - Max output tokens (default: model default)
  */
 
 import { FacebookConfig } from '../src/types/facebook';
 import { InstagramConfig } from '../src/types/instagram';
+import { GeminiConfig } from '../src/types/gemini';
 import { LinkedInConfig } from '../src/types/linkedin';
 
 /** Default Graph API version used when FACEBOOK_API_VERSION is not set. */
@@ -150,6 +159,50 @@ export function loadInstagramConfig(): InstagramConfig {
     apiVersion,
     defaultScopes,
     timeout: resolvedTimeout,
+  };
+}
+
+/** Default Gemini model used when GEMINI_MODEL is not set. */
+const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash-lite';
+
+/**
+ * Builds and returns a `GeminiConfig` object sourced entirely from
+ * environment variables.  No credential is hardcoded in this file.
+ *
+ * Required env vars:
+ *   GEMINI_API_KEY           - Google Gemini API key
+ *
+ * Optional env vars:
+ *   GEMINI_MODEL             - Model name (default: "gemini-2.5-flash-lite")
+ *   GEMINI_TEMPERATURE       - Sampling temperature 0.0–2.0
+ *   GEMINI_MAX_OUTPUT_TOKENS - Maximum number of output tokens
+ *
+ * @returns A fully populated `GeminiConfig`.
+ * @throws {Error} If GEMINI_API_KEY is missing or empty.
+ */
+export function loadGeminiConfig(): GeminiConfig {
+  const apiKey = requireEnv('GEMINI_API_KEY');
+
+  const rawModel = optionalEnv('GEMINI_MODEL', DEFAULT_GEMINI_MODEL);
+  const model = rawModel !== '' ? rawModel : DEFAULT_GEMINI_MODEL;
+
+  const rawTemperature = process.env['GEMINI_TEMPERATURE'];
+  const temperature =
+    rawTemperature !== undefined && rawTemperature.trim() !== ''
+      ? Number(rawTemperature.trim())
+      : undefined;
+
+  const rawMaxOutputTokens = process.env['GEMINI_MAX_OUTPUT_TOKENS'];
+  const maxOutputTokens =
+    rawMaxOutputTokens !== undefined && rawMaxOutputTokens.trim() !== ''
+      ? Number(rawMaxOutputTokens.trim())
+      : undefined;
+
+  return {
+    apiKey,
+    model,
+    temperature,
+    maxOutputTokens,
   };
 }
 
