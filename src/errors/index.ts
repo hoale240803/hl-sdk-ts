@@ -12,3 +12,4 @@ export * from './google-auth';
 // export * from './google-sheet';// uncomment when implemented
 // export * from './google-auth'; // uncomment when implemented
 export * from './gemini';
+export * from './gemini';
