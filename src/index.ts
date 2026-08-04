@@ -36,6 +36,15 @@ export {
 } from './services/instagram';
 
 // ---------------------------------------------------------------------------
+// Google Auth services (oauth)
+// ---------------------------------------------------------------------------
+export {
+  createOAuth2Client,
+  getAuthUrl,
+  exchangeCode,
+} from './services/google-auth';
+
+// ---------------------------------------------------------------------------
 // Types & errors (re-exported for consumers)
 // ---------------------------------------------------------------------------
 export type {
@@ -69,5 +78,15 @@ export type {
   InstagramApiErrorShape,
 } from './types/instagram';
 
+export type {
+  OAuth2Client,
+  GoogleOAuthConfig,
+  GoogleTokens,
+  AuthUrlOptions,
+  GoogleAuthErrorCode,
+  GoogleAuthErrorShape,
+} from './types/google-auth';
+
 export { FacebookError } from './errors/facebook';
 export { InstagramError } from './errors/instagram';
+export { GoogleAuthError } from './errors/google-auth';

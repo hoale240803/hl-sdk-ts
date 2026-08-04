@@ -23,10 +23,19 @@
  *   INSTAGRAM_API_VERSION    - Graph API version (default: "v19.0")
  *   INSTAGRAM_DEFAULT_SCOPES - Comma-separated scopes (default: see below)
  *   INSTAGRAM_TIMEOUT_MS     - Request timeout in ms (default: 10000)
+ *
+ * Google Auth required environment variables:
+ *   GOOGLE_CLIENT_ID         - Google Cloud OAuth 2.0 Client ID
+ *   GOOGLE_CLIENT_SECRET     - Google Cloud OAuth 2.0 Client Secret
+ *   GOOGLE_REDIRECT_URI      - OAuth callback URI
+ *
+ * Google Auth optional environment variables:
+ *   GOOGLE_SCOPES            - Comma-separated OAuth scopes (default: see below)
  */
 
 import { FacebookConfig } from '../src/types/facebook';
 import { InstagramConfig } from '../src/types/instagram';
+import { GoogleOAuthConfig } from '../src/types/google-auth';
 
 /** Default Graph API version used when FACEBOOK_API_VERSION is not set. */
 const DEFAULT_API_VERSION = 'v19.0';
@@ -42,6 +51,9 @@ const DEFAULT_INSTAGRAM_SCOPES = [
   'pages_show_list',
   'pages_read_engagement',
 ];
+
+/** Default Google OAuth scopes used when GOOGLE_SCOPES is not set. */
+const DEFAULT_GOOGLE_SCOPES = ['openid', 'email', 'profile'];
 
 /** Default HTTP timeout in milliseconds. */
 const DEFAULT_TIMEOUT_MS = 10_000;
@@ -146,5 +158,31 @@ export function loadInstagramConfig(): InstagramConfig {
     apiVersion,
     defaultScopes,
     timeout: resolvedTimeout,
+  };
+}
+
+/**
+ * Builds and returns a `GoogleOAuthConfig` object sourced entirely from
+ * environment variables.  No credential is hardcoded in this file.
+ *
+ * @returns A fully populated `GoogleOAuthConfig`.
+ * @throws {Error} If any required environment variable is missing.
+ */
+export function loadGoogleAuthConfig(): GoogleOAuthConfig {
+  const clientId = requireEnv('GOOGLE_CLIENT_ID');
+  const clientSecret = requireEnv('GOOGLE_CLIENT_SECRET');
+  const redirectUri = requireEnv('GOOGLE_REDIRECT_URI');
+
+  const rawScopes = optionalEnv('GOOGLE_SCOPES', '');
+  const scopes =
+    rawScopes !== ''
+      ? rawScopes.split(',').map((scope) => scope.trim()).filter(Boolean)
+      : DEFAULT_GOOGLE_SCOPES;
+
+  return {
+    clientId,
+    clientSecret,
+    redirectUri,
+    scopes,
   };
 }

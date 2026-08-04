@@ -1,21 +1,28 @@
 # 📍 AGENT_STATE.md
 
 ## Current Status
-- Branch `instagram-sdk-auth` — Instagram auth module completed (2026-08-03)
-- `npm run test`: 9 suites, 171 tests passed
+- Branch `google-auth-sdk-oauth` — Google Auth oauth module completed (2026-08-04)
+- `npm run test:google-auth`: 3 suites, 20 tests passed
+- `npm run test -- --runInBand`: 12 suites, 191 tests passed
+- `tsc --noEmit`: green
 
 ---
 
 ## 📋 Task Checklist
 
-- [x] **instagram.auth (getOAuthUrl, getInstagramAccountId)**
-    - [x] Branch `instagram-sdk-auth` from `main`
-    - [x] `src/types/instagram/` — InstagramConfig, auth params/results, error codes
-    - [x] `src/errors/instagram/` — InstagramError (Section 3 standardized errors)
-    - [x] `src/helpers/instagram/` — InstagramAuthHelper, InstagramErrorHelper
-    - [x] `src/services/instagram/` — getOAuthUrl, getInstagramAccountId
-    - [x] `config/settings.ts` — loadInstagramConfig from env vars
-    - [x] `tests/instagram/` — unit tests for both auth functions
+- [x] **google-auth.oauth (createOAuth2Client, getAuthUrl, exchangeCode)**
+    - [x] Branch `google-auth-sdk-oauth` from `main`
+    - [x] `src/types/google-auth/` — GoogleOAuthConfig, GoogleTokens, AuthUrlOptions, error codes
+    - [x] `src/errors/google-auth/` — GoogleAuthError (spec Error Handling messages)
+    - [x] `src/helpers/google-auth/` — GoogleAuthHelper, GoogleAuthErrorHelper
+    - [x] `src/services/google-auth/` — createOAuth2Client, getAuthUrl, exchangeCode
+    - [x] `config/settings.ts` — loadGoogleAuthConfig from env vars
+    - [x] `tests/google-auth/` — unit tests for all three oauth functions
     - [x] Barrel exports wired (types/errors/helpers/services/index)
-    - [x] `npm run test` — all green
-    - [x] `npm run build` / `tsc --noEmit` — all green
+    - [x] Dependency `googleapis@^144.0.0` added
+    - [x] `npm run test:google-auth` — all green
+    - [x] `npm run build` — all green
+
+- [x] **instagram.auth (getOAuthUrl, getInstagramAccountId)** *(prior)*
+    - [x] Branch `instagram-sdk-auth` from `main`
+    - [x] Full auth module + tests green

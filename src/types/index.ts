@@ -14,7 +14,7 @@ export type {
 } from './instagram';
 // export * from './gemini';      // uncomment when implemented
 // export * from './gmail';       // uncomment when implemented
-// export * from './google-auth'; // uncomment when implemented
+export * from './google-auth';
 // export * from './google-sheet';// uncomment when implemented
 // export * from './linkedin';    // uncomment when implemented
 // export * from './telegram';    // uncomment when implemented

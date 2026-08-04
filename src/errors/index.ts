@@ -4,10 +4,10 @@
 
 export * from './facebook';
 export * from './instagram';
+export * from './google-auth';
 // export * from './tiktok';      // uncomment when implemented
 // export * from './linkedin';    // uncomment when implemented
 // export * from './telegram';    // uncomment when implemented
 // export * from './gmail';       // uncomment when implemented
 // export * from './google-sheet';// uncomment when implemented
-// export * from './google-auth'; // uncomment when implemented
 // export * from './gemini';      // uncomment when implemented

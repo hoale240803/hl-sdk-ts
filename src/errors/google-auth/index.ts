@@ -1,1 +1,1 @@
-// TODO: Implement GoogleAuthError
+export { GoogleAuthError } from './GoogleAuthError';
