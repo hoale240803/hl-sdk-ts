@@ -36,6 +36,15 @@ export {
 } from './services/instagram';
 
 // ---------------------------------------------------------------------------
+// LinkedIn services (auth)
+// ---------------------------------------------------------------------------
+export {
+  getOAuthUrl as getLinkedInOAuthUrl,
+  exchangeToken as linkedinExchangeToken,
+  getProfile,
+} from './services/linkedin';
+
+// ---------------------------------------------------------------------------
 // Types & errors (re-exported for consumers)
 // ---------------------------------------------------------------------------
 export type {
@@ -69,5 +78,16 @@ export type {
   InstagramApiErrorShape,
 } from './types/instagram';
 
+export type {
+  LinkedInConfig,
+  OAuthUrlResult as LinkedInOAuthUrlResult,
+  GetOAuthUrlParams as LinkedInGetOAuthUrlParams,
+  ExchangeTokenResult as LinkedInExchangeTokenResult,
+  GetProfileResult,
+  LinkedInErrorCode,
+  LinkedInApiErrorShape,
+} from './types/linkedin';
+
 export { FacebookError } from './errors/facebook';
 export { InstagramError } from './errors/instagram';
+export { LinkedInError } from './errors/linkedin';

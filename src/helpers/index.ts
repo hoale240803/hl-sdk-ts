@@ -11,8 +11,14 @@ export {
   buildGetInstagramAccountUrl,
   mapApiErrorToInstagramError,
 } from './instagram';
+export {
+  generateState as generateLinkedInState,
+  buildOAuthUrl as buildLinkedInOAuthUrl,
+  buildTokenUrl,
+  buildProfileUrl,
+  mapApiErrorToLinkedInError,
+} from './linkedin';
 // export * from './tiktok';      // uncomment when implemented
-// export * from './linkedin';    // uncomment when implemented
 // export * from './telegram';    // uncomment when implemented
 // export * from './gmail';       // uncomment when implemented
 // export * from './google-sheet';// uncomment when implemented

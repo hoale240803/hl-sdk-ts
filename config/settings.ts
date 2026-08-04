@@ -27,6 +27,7 @@
 
 import { FacebookConfig } from '../src/types/facebook';
 import { InstagramConfig } from '../src/types/instagram';
+import { LinkedInConfig } from '../src/types/linkedin';
 
 /** Default Graph API version used when FACEBOOK_API_VERSION is not set. */
 const DEFAULT_API_VERSION = 'v19.0';
@@ -42,6 +43,9 @@ const DEFAULT_INSTAGRAM_SCOPES = [
   'pages_show_list',
   'pages_read_engagement',
 ];
+
+/** Default LinkedIn OAuth scopes used when LINKEDIN_DEFAULT_SCOPES is not set. */
+const DEFAULT_LINKEDIN_SCOPES = ['openid', 'profile', 'w_member_social'];
 
 /** Default HTTP timeout in milliseconds. */
 const DEFAULT_TIMEOUT_MS = 10_000;
@@ -146,5 +150,38 @@ export function loadInstagramConfig(): InstagramConfig {
     apiVersion,
     defaultScopes,
     timeout: resolvedTimeout,
+  };
+}
+
+/**
+ * Builds and returns a `LinkedInConfig` object sourced entirely from
+ * environment variables. No credential is hardcoded.
+ */
+export function loadLinkedInConfig(): LinkedInConfig {
+  const clientId = requireEnv('LINKEDIN_CLIENT_ID');
+  const clientSecret = requireEnv('LINKEDIN_CLIENT_SECRET');
+  const redirectUri = requireEnv('LINKEDIN_REDIRECT_URI');
+
+  const rawScopes = optionalEnv('LINKEDIN_DEFAULT_SCOPES', '');
+  const defaultScopes =
+    rawScopes !== ''
+      ? rawScopes.split(',').map((scope) => scope.trim()).filter(Boolean)
+      : DEFAULT_LINKEDIN_SCOPES;
+
+  const rawTimeout = optionalEnv('LINKEDIN_TIMEOUT_MS', String(DEFAULT_TIMEOUT_MS));
+  const timeout = Number(rawTimeout);
+  const resolvedTimeout = Number.isFinite(timeout) && timeout > 0
+    ? timeout
+    : DEFAULT_TIMEOUT_MS;
+
+  const apiBaseUrl = optionalEnv('LINKEDIN_API_BASE_URL', 'https://api.linkedin.com/v2');
+
+  return {
+    clientId,
+    clientSecret,
+    redirectUri,
+    defaultScopes,
+    timeout: resolvedTimeout,
+    apiBaseUrl,
   };
 }

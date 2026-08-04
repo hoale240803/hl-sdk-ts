@@ -12,10 +12,18 @@ export type {
   InstagramErrorCode,
   InstagramApiErrorShape,
 } from './instagram';
+export type {
+  LinkedInConfig,
+  OAuthUrlResult as LinkedInOAuthUrlResult,
+  GetOAuthUrlParams as LinkedInGetOAuthUrlParams,
+  ExchangeTokenResult,
+  GetProfileResult,
+  LinkedInErrorCode,
+  LinkedInApiErrorShape,
+} from './linkedin';
 // export * from './gemini';      // uncomment when implemented
 // export * from './gmail';       // uncomment when implemented
 // export * from './google-auth'; // uncomment when implemented
 // export * from './google-sheet';// uncomment when implemented
-// export * from './linkedin';    // uncomment when implemented
 // export * from './telegram';    // uncomment when implemented
 // export * from './tiktok';      // uncomment when implemented
