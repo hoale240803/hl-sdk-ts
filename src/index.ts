@@ -71,3 +71,27 @@ export type {
 
 export { FacebookError } from './errors/facebook';
 export { InstagramError } from './errors/instagram';
+
+// ---------------------------------------------------------------------------
+// Gemini services
+// ---------------------------------------------------------------------------
+export { generateText as geminiGenerateText } from './services/gemini';
+
+export type {
+  GeminiConfig,
+  GeminiCallOptions,
+  IGeminiService,
+  GeminiErrorCode,
+} from './types/gemini';
+
+export {
+  GeminiSdkError,
+  GeminiConfigError,
+  GeminiAuthError,
+  GeminiRateLimitError,
+  GeminiEmptyResponseError,
+  GeminiJsonParseError,
+  GeminiApiError,
+} from './errors/gemini';
+
+export { loadGeminiConfig } from '../config/settings';

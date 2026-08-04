@@ -12,7 +12,12 @@ export type {
   InstagramErrorCode,
   InstagramApiErrorShape,
 } from './instagram';
-// export * from './gemini';      // uncomment when implemented
+export type {
+  GeminiConfig,
+  GeminiCallOptions,
+  IGeminiService,
+  GeminiErrorCode,
+} from './gemini';
 // export * from './gmail';       // uncomment when implemented
 // export * from './google-auth'; // uncomment when implemented
 // export * from './google-sheet';// uncomment when implemented
