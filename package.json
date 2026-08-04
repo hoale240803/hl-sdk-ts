@@ -10,10 +10,12 @@
     "test:facebook": "jest tests/facebook/",
     "test:instagram": "jest tests/instagram/",
     "test:linkedin": "jest tests/linkedin/",
+    "test:gemini": "jest tests/gemini/",
     "test:google-auth": "jest tests/google-auth/"
   },
   "dependencies": {
     "axios": "^1.6.0",
+    "@google/generative-ai": "^0.24.0",
     "googleapis": "^144.0.0"
   },
   "devDependencies": {

@@ -10,4 +10,5 @@ export * from './google-auth';
 // export * from './telegram';    // uncomment when implemented
 // export * from './gmail';       // uncomment when implemented
 // export * from './google-sheet';// uncomment when implemented
-// export * from './gemini';      // uncomment when implemented
+// export * from './google-auth'; // uncomment when implemented
+export * from './gemini';
