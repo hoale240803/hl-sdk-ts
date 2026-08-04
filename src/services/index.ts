@@ -6,6 +6,8 @@ export * from './facebook';
 export {
   getOAuthUrl as getInstagramOAuthUrl,
   getInstagramAccountId,
+  createImageContainer,
+  createCarouselContainer,
 } from './instagram';
 export { getOAuthUrl as getLinkedInOAuthUrl, exchangeToken, getProfile } from './linkedin';
 export {

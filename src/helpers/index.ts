@@ -10,6 +10,16 @@ export {
   buildOAuthUrl as buildInstagramOAuthUrl,
   buildGetInstagramAccountUrl,
   mapApiErrorToInstagramError,
+  HTTPS_URL_PREFIX,
+  MIN_CAROUSEL_CHILDREN,
+  MAX_CAROUSEL_CHILDREN,
+  MAX_CAPTION_LENGTH,
+  CAROUSEL_MEDIA_TYPE,
+  buildCreateMediaContainerUrl,
+  validateImageUrl,
+  validateCarouselChildren,
+  validateCarouselCaption,
+  validateRequiredString,
 } from './instagram';
 export {
   generateState as generateLinkedInState,

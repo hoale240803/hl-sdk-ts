@@ -121,6 +121,75 @@ export interface GetInstagramAccountIdResult {
 }
 
 // ---------------------------------------------------------------------------
+// Media module types (Section 2.2)
+// ---------------------------------------------------------------------------
+
+/**
+ * Parameters accepted by `createImageContainer`.
+ */
+export interface CreateImageContainerParams {
+  /** Instagram Business Account ID. */
+  igAccountId: string;
+
+  /** User or Page access token. */
+  accessToken: string;
+
+  /** Public HTTPS URL of the image. */
+  imageUrl: string;
+
+  /**
+   * Caption text for a single-image post.
+   * Ignored (with a WARNING log) when `isCarouselItem` is `true`.
+   */
+  caption?: string;
+
+  /**
+   * Set to `true` when this image will be part of a carousel.
+   * @default false
+   */
+  isCarouselItem?: boolean;
+}
+
+/**
+ * Result returned by `createImageContainer`.
+ */
+export interface CreateImageContainerResult {
+  /** Container ID to use when publishing or adding to a carousel. */
+  containerId: string;
+}
+
+/**
+ * Parameters accepted by `createCarouselContainer`.
+ */
+export interface CreateCarouselContainerParams {
+  /** Instagram Business Account ID. */
+  igAccountId: string;
+
+  /** User or Page access token. */
+  accessToken: string;
+
+  /**
+   * List of `containerId` values for each image.
+   * Must contain between 2 and 10 items, each created with `isCarouselItem = true`.
+   */
+  children: string[];
+
+  /** Post caption including hashtags (max 2,200 characters). */
+  caption: string;
+
+  /** Optional Facebook Location ID to tag a place. */
+  locationId?: string;
+}
+
+/**
+ * Result returned by `createCarouselContainer`.
+ */
+export interface CreateCarouselContainerResult {
+  /** Carousel container ID to use when publishing. */
+  carouselContainerId: string;
+}
+
+// ---------------------------------------------------------------------------
 // Standardized error shape (Section 3)
 // ---------------------------------------------------------------------------
 
