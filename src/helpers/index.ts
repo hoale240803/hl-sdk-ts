@@ -20,6 +20,17 @@ export {
   validateCarouselChildren,
   validateCarouselCaption,
   validateRequiredString,
+  DEFAULT_POST_LIMIT,
+  MIN_POST_LIMIT,
+  MAX_POST_LIMIT,
+  DEFAULT_POST_LIST_FIELDS,
+  PUBLISHED_POST_FIELDS,
+  buildPublishContainerUrl,
+  buildGetMediaObjectUrl,
+  buildGetPostListUrl as buildInstagramGetPostListUrl,
+  buildUpdateCaptionUrl,
+  resolvePostLimit as resolveInstagramPostLimit,
+  resolvePostListFields,
 } from './instagram';
 export {
   generateState as generateLinkedInState,

@@ -190,6 +190,127 @@ export interface CreateCarouselContainerResult {
 }
 
 // ---------------------------------------------------------------------------
+// Post module types (Section 2.3)
+// ---------------------------------------------------------------------------
+
+/**
+ * Parameters accepted by `publishContainer`.
+ */
+export interface PublishContainerParams {
+  /** Instagram Business Account ID. */
+  igAccountId: string;
+
+  /** User or Page access token. */
+  accessToken: string;
+
+  /** Container ID (single image or carousel) to publish. */
+  containerId: string;
+}
+
+/**
+ * Result returned by `publishContainer`.
+ */
+export interface PublishContainerResult {
+  /** Instagram Media ID of the published post. */
+  postId: string;
+
+  /** Public URL of the post on Instagram. */
+  permalink: string;
+
+  /** Publish timestamp (ISO 8601). */
+  timestamp: string;
+}
+
+/**
+ * Parameters accepted by `getPostList`.
+ */
+export interface GetPostListParams {
+  /** Instagram Business Account ID. */
+  igAccountId: string;
+
+  /** User or Page access token. */
+  accessToken: string;
+
+  /**
+   * Fields to include in the response.
+   * @default ["id", "caption", "media_url", "timestamp", "permalink", "media_type"]
+   */
+  fields?: string[];
+
+  /**
+   * Number of posts per page.
+   * Clamped to [1, 100]; values outside the range emit a WARNING log.
+   * @default 20
+   */
+  limit?: number;
+
+  /** Pagination cursor for the next page. */
+  after?: string;
+}
+
+/**
+ * A single Instagram post returned by `getPostList`.
+ */
+export interface InstagramPost {
+  /** Instagram Media ID. */
+  postId: string;
+
+  /** Post caption text. */
+  caption: string;
+
+  /** Representative image or video URL. */
+  mediaUrl: string;
+
+  /** Media type: `IMAGE`, `VIDEO`, or `CAROUSEL_ALBUM`. */
+  mediaType: string;
+
+  /** Publish timestamp (ISO 8601). */
+  timestamp: string;
+
+  /** Public URL of the post. */
+  permalink: string;
+}
+
+/**
+ * Result returned by `getPostList`.
+ */
+export interface GetPostListResult {
+  /** Normalized list of posts. */
+  posts: InstagramPost[];
+
+  /** Pagination cursors for the next page. */
+  paging: {
+    /** Cursor to pass as `after` for the next page, or `null` when exhausted. */
+    after: string | null;
+
+    /** Full next-page URL from the Graph API, or `null` when exhausted. */
+    next: string | null;
+  };
+}
+
+/**
+ * Parameters accepted by `updateCaption`.
+ */
+export interface UpdateCaptionParams {
+  /** Instagram Media ID. */
+  postId: string;
+
+  /** User or Page access token. */
+  accessToken: string;
+
+  /** New caption text (max 2,200 characters). */
+  caption: string;
+}
+
+/**
+ * Result returned by `updateCaption`.
+ */
+export interface UpdateCaptionResult {
+  /** `true` when the caption was updated successfully. */
+  success: boolean;
+}
+
+// ---------------------------------------------------------------------------
 // Standardized error shape (Section 3)
 // ---------------------------------------------------------------------------
 

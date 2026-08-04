@@ -8,6 +8,13 @@ export type {
   CreateImageContainerResult,
   CreateCarouselContainerParams,
   CreateCarouselContainerResult,
+  PublishContainerParams,
+  PublishContainerResult,
+  GetPostListParams,
+  GetPostListResult,
+  InstagramPost,
+  UpdateCaptionParams,
+  UpdateCaptionResult,
   InstagramErrorCode,
   InstagramApiErrorShape,
 } from './instagram.types';

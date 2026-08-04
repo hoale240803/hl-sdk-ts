@@ -3,3 +3,8 @@ export {
   createImageContainer,
   createCarouselContainer,
 } from './InstagramMediaService';
+export {
+  publishContainer,
+  getPostList,
+  updateCaption,
+} from './InstagramPostService';

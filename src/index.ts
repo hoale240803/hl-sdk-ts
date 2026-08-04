@@ -28,13 +28,16 @@ export {
 } from './services/facebook';
 
 // ---------------------------------------------------------------------------
-// Instagram services (auth, media)
+// Instagram services (auth, media, post)
 // ---------------------------------------------------------------------------
 export {
   getOAuthUrl as getInstagramOAuthUrl,
   getInstagramAccountId,
   createImageContainer,
   createCarouselContainer,
+  publishContainer,
+  getPostList as getInstagramPostList,
+  updateCaption,
 } from './services/instagram';
 
 // ---------------------------------------------------------------------------
@@ -89,6 +92,13 @@ export type {
   CreateImageContainerResult,
   CreateCarouselContainerParams,
   CreateCarouselContainerResult,
+  PublishContainerParams,
+  PublishContainerResult,
+  GetPostListParams as InstagramGetPostListParams,
+  GetPostListResult as InstagramGetPostListResult,
+  InstagramPost,
+  UpdateCaptionParams,
+  UpdateCaptionResult,
   InstagramErrorCode,
   InstagramApiErrorShape,
 } from './types/instagram';

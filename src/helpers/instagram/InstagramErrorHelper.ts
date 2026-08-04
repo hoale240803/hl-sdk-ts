@@ -27,6 +27,94 @@ interface GraphApiErrorBody {
 /** Graph API error code commonly returned when media download fails. */
 const GRAPH_MEDIA_DOWNLOAD_ERROR_CODE = 9004;
 
+/** Graph API error subcodes indicating an expired media container. */
+const GRAPH_CONTAINER_EXPIRED_SUBCODES = new Set([2_207_020, 2_207_008]);
+
+/** Graph API error subcode for Content Publishing daily publish limit. */
+const GRAPH_PUBLISH_LIMIT_SUBCODE = 2_207_042;
+
+/**
+ * Returns true when the Graph API error indicates the media container expired
+ * (older than 24 hours / status EXPIRED).
+ *
+ * @param graphError - Parsed Graph API error object (may be undefined).
+ * @returns `true` when the error should map to `CONTAINER_EXPIRED`.
+ */
+function isContainerExpiredError(
+  graphError: GraphApiErrorBody['error'] | undefined
+): boolean {
+  if (!graphError) {
+    return false;
+  }
+
+  if (
+    typeof graphError.error_subcode === 'number' &&
+    GRAPH_CONTAINER_EXPIRED_SUBCODES.has(graphError.error_subcode)
+  ) {
+    return true;
+  }
+
+  const message = (graphError.message ?? '').toLowerCase();
+  return (
+    message.includes('expired') &&
+    (message.includes('container') ||
+      message.includes('media') ||
+      message.includes('creation id') ||
+      message.includes('media builder'))
+  );
+}
+
+/**
+ * Returns true when the Graph API error indicates the container was already published.
+ *
+ * @param graphError - Parsed Graph API error object (may be undefined).
+ * @returns `true` when the error should map to `ALREADY_PUBLISHED`.
+ */
+function isAlreadyPublishedError(
+  graphError: GraphApiErrorBody['error'] | undefined
+): boolean {
+  if (!graphError) {
+    return false;
+  }
+
+  const message = (graphError.message ?? '').toLowerCase();
+  return (
+    message.includes('already been published') ||
+    message.includes('already published') ||
+    message.includes('has been published')
+  );
+}
+
+/**
+ * Returns true when the Graph API error indicates the Content Publishing
+ * daily limit (25 publishes / 24h per spec) was exceeded.
+ *
+ * Checked in addition to HTTP 429 so publish-limit responses that arrive
+ * as HTTP 400 with subcode `2207042` still map to `RATE_LIMITED`.
+ *
+ * @param graphError - Parsed Graph API error object (may be undefined).
+ * @returns `true` when the error should map to `RATE_LIMITED`.
+ */
+function isPublishRateLimitedError(
+  graphError: GraphApiErrorBody['error'] | undefined
+): boolean {
+  if (!graphError) {
+    return false;
+  }
+
+  if (graphError.error_subcode === GRAPH_PUBLISH_LIMIT_SUBCODE) {
+    return true;
+  }
+
+  const message = (graphError.message ?? '').toLowerCase();
+  return (
+    message.includes('maximum number of posts') ||
+    message.includes('content publishing') ||
+    message.includes('publishing limit') ||
+    message.includes('posts that is allowed to be published')
+  );
+}
+
 /**
  * Returns true when the Graph API error indicates the image URL is not accessible.
  *
@@ -41,6 +129,11 @@ function isMediaNotAccessibleError(
   graphError: GraphApiErrorBody['error'] | undefined
 ): boolean {
   if (!graphError) {
+    return false;
+  }
+
+  // Expired-container messages can also surface under code 9004 — exclude them.
+  if (isContainerExpiredError(graphError)) {
     return false;
   }
 
@@ -112,15 +205,18 @@ function isInvalidParamError(
  *
  * Mapping rules (applied in order):
  *  1. No response received                  → `NETWORK_ERROR`
- *  2. Media URL not accessible              → `MEDIA_NOT_ACCESSIBLE`
- *  3. Invalid carousel child container      → `INVALID_CAROUSEL_ITEM`
- *  4. HTTP 401 / OAuthException             → `INVALID_TOKEN`
- *  5. HTTP 403 / Graph error code 200       → `PERMISSION_DENIED`
- *  6. HTTP 404                              → `NOT_FOUND`
- *  7. HTTP 429                              → `RATE_LIMITED`
- *  8. Invalid parameter (e.g. locationId)   → `INVALID_PARAM`
- *  9. HTTP 5xx                              → `API_ERROR`
- * 10. Anything else                         → `API_ERROR`
+ *  2. Container expired (> 24h)             → `CONTAINER_EXPIRED`
+ *  3. Container already published           → `ALREADY_PUBLISHED`
+ *  4. Publish / API rate limit              → `RATE_LIMITED`
+ *  5. Media URL not accessible              → `MEDIA_NOT_ACCESSIBLE`
+ *  6. Invalid carousel child container      → `INVALID_CAROUSEL_ITEM`
+ *  7. HTTP 401 / OAuthException             → `INVALID_TOKEN`
+ *  8. HTTP 403 / Graph error code 200       → `PERMISSION_DENIED`
+ *  9. HTTP 404                              → `NOT_FOUND`
+ * 10. HTTP 429                              → `RATE_LIMITED`
+ * 11. Invalid parameter (e.g. locationId)   → `INVALID_PARAM`
+ * 12. HTTP 5xx                              → `API_ERROR`
+ * 13. Anything else                         → `API_ERROR`
  *
  * @param error - The raw error thrown by Axios or a native fetch call.
  * @returns An `InstagramError` with the appropriate standardized code.
@@ -148,7 +244,20 @@ export function mapApiErrorToInstagramError(error: unknown): InstagramError {
   const status = response.status;
   const graphError = response.data?.error;
 
-  // Media / carousel-specific Graph API failures (checked before generic status maps).
+  // Publish-specific Graph API failures (checked before generic status maps).
+  if (isContainerExpiredError(graphError)) {
+    return InstagramError.containerExpired(response.data);
+  }
+
+  if (isAlreadyPublishedError(graphError)) {
+    return InstagramError.alreadyPublished(response.data);
+  }
+
+  if (status === 429 || isPublishRateLimitedError(graphError)) {
+    return InstagramError.rateLimited(response.data);
+  }
+
+  // Media / carousel-specific Graph API failures.
   if (isMediaNotAccessibleError(graphError)) {
     return InstagramError.mediaNotAccessible(response.data);
   }
@@ -168,10 +277,6 @@ export function mapApiErrorToInstagramError(error: unknown): InstagramError {
 
   if (status === 404) {
     return InstagramError.notFound(response.data);
-  }
-
-  if (status === 429) {
-    return InstagramError.rateLimited(response.data);
   }
 
   // Invalid parameter values (e.g. bad locationId) — often Graph code 100.

@@ -18,3 +18,16 @@ export {
   validateCarouselCaption,
   validateRequiredString,
 } from './InstagramMediaHelper';
+export {
+  DEFAULT_POST_LIMIT,
+  MIN_POST_LIMIT,
+  MAX_POST_LIMIT,
+  DEFAULT_POST_LIST_FIELDS,
+  PUBLISHED_POST_FIELDS,
+  buildPublishContainerUrl,
+  buildGetMediaObjectUrl,
+  buildGetPostListUrl,
+  buildUpdateCaptionUrl,
+  resolvePostLimit,
+  resolvePostListFields,
+} from './InstagramPostHelper';

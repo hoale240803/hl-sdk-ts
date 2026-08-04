@@ -8,6 +8,9 @@ export {
   getInstagramAccountId,
   createImageContainer,
   createCarouselContainer,
+  publishContainer,
+  getPostList as getInstagramPostList,
+  updateCaption,
 } from './instagram';
 export { getOAuthUrl as getLinkedInOAuthUrl, exchangeToken, getProfile } from './linkedin';
 export {
