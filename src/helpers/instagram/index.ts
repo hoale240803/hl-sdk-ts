@@ -31,3 +31,15 @@ export {
   resolvePostLimit,
   resolvePostListFields,
 } from './InstagramPostHelper';
+export {
+  DEFAULT_POST_INSIGHT_METRICS,
+  buildGetPostInsightsUrl,
+  resolveInsightMetrics,
+  extractMetricNumericValue,
+  mapInsightsResponse,
+  extractInvalidMetricName,
+} from './InstagramAnalyticsHelper';
+export type {
+  GraphInsightMetric,
+  GraphInsightsResponse,
+} from './InstagramAnalyticsHelper';

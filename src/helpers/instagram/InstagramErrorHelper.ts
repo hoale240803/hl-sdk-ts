@@ -196,6 +196,45 @@ function isInvalidParamError(
   );
 }
 
+/** Graph API error code commonly returned for missing permission / capability. */
+const GRAPH_PERMISSION_ERROR_CODE = 10;
+
+/**
+ * Returns true when the Graph API error indicates the account cannot access
+ * Insights (Personal account, missing Business/Creator capability, or missing
+ * `instagram_manage_insights` scope).
+ *
+ * Must be checked before the OAuthException → INVALID_TOKEN catch-all, because
+ * Meta often returns these as OAuthException with Graph code `10`.
+ *
+ * @param graphError - Parsed Graph API error object (may be undefined).
+ * @returns `true` when the error should map to `PERMISSION_DENIED`.
+ */
+function isPersonalAccountOrInsightsPermissionError(
+  graphError: GraphApiErrorBody['error'] | undefined
+): boolean {
+  if (!graphError) {
+    return false;
+  }
+
+  if (graphError.code === GRAPH_PERMISSION_ERROR_CODE) {
+    return true;
+  }
+
+  const message = (graphError.message ?? '').toLowerCase();
+  return (
+    message.includes('personal account') ||
+    message.includes('instagram_manage_insights') ||
+    (message.includes('insights') &&
+      (message.includes('business') ||
+        message.includes('creator') ||
+        message.includes('permission') ||
+        message.includes('not supported') ||
+        message.includes('not available') ||
+        message.includes('does not have')))
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Error mapper
 // ---------------------------------------------------------------------------
@@ -210,13 +249,15 @@ function isInvalidParamError(
  *  4. Publish / API rate limit              → `RATE_LIMITED`
  *  5. Media URL not accessible              → `MEDIA_NOT_ACCESSIBLE`
  *  6. Invalid carousel child container      → `INVALID_CAROUSEL_ITEM`
- *  7. HTTP 401 / OAuthException             → `INVALID_TOKEN`
- *  8. HTTP 403 / Graph error code 200       → `PERMISSION_DENIED`
- *  9. HTTP 404                              → `NOT_FOUND`
- * 10. HTTP 429                              → `RATE_LIMITED`
- * 11. Invalid parameter (e.g. locationId)   → `INVALID_PARAM`
- * 12. HTTP 5xx                              → `API_ERROR`
- * 13. Anything else                         → `API_ERROR`
+ *  7. HTTP 401 / Graph code 190             → `INVALID_TOKEN`
+ *  8. HTTP 403 / Graph code 200             → `PERMISSION_DENIED`
+ *  9. Personal account / Insights denied    → `PERMISSION_DENIED`
+ * 10. HTTP 404                              → `NOT_FOUND`
+ * 11. HTTP 429                              → `RATE_LIMITED`
+ * 12. Invalid parameter (e.g. locationId)   → `INVALID_PARAM`
+ * 13. Remaining OAuthException              → `INVALID_TOKEN`
+ * 14. HTTP 5xx                              → `API_ERROR`
+ * 15. Anything else                         → `API_ERROR`
  *
  * @param error - The raw error thrown by Axios or a native fetch call.
  * @returns An `InstagramError` with the appropriate standardized code.
@@ -272,6 +313,11 @@ export function mapApiErrorToInstagramError(error: unknown): InstagramError {
   }
 
   if (status === 403 || graphError?.code === 200) {
+    return InstagramError.permissionDenied(response.data);
+  }
+
+  // Personal / non-Business accounts cannot access Insights (spec §2.4).
+  if (isPersonalAccountOrInsightsPermissionError(graphError)) {
     return InstagramError.permissionDenied(response.data);
   }
 

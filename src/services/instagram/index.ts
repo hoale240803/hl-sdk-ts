@@ -8,3 +8,4 @@ export {
   getPostList,
   updateCaption,
 } from './InstagramPostService';
+export { getPostInsights } from './InstagramAnalyticsService';

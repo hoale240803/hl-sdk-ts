@@ -311,6 +311,51 @@ export interface UpdateCaptionResult {
 }
 
 // ---------------------------------------------------------------------------
+// Analytics module types (Section 2.4)
+// ---------------------------------------------------------------------------
+
+/**
+ * Parameters accepted by `getPostInsights`.
+ */
+export interface GetPostInsightsParams {
+  /** Instagram Media ID. */
+  postId: string;
+
+  /** User or Page access token. */
+  accessToken: string;
+
+  /**
+   * Metrics to retrieve from the Insights API.
+   * When omitted or empty, the SDK uses the full default set.
+   * @default ["impressions", "reach", "likes", "comments", "shares", "saved"]
+   */
+  metrics?: string[];
+}
+
+/**
+ * Result returned by `getPostInsights`.
+ */
+export interface GetPostInsightsResult {
+  /** Total impressions. */
+  views: number;
+
+  /** Unique users who saw the post. */
+  reach: number;
+
+  /** Total likes. */
+  likes: number;
+
+  /** Total comments. */
+  comments: number;
+
+  /** Total shares. */
+  shares: number;
+
+  /** Total saves. */
+  saved: number;
+}
+
+// ---------------------------------------------------------------------------
 // Standardized error shape (Section 3)
 // ---------------------------------------------------------------------------
 

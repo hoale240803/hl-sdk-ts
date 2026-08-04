@@ -15,6 +15,8 @@ export type {
   InstagramPost,
   UpdateCaptionParams,
   UpdateCaptionResult,
+  GetPostInsightsParams,
+  GetPostInsightsResult,
   InstagramErrorCode,
   InstagramApiErrorShape,
 } from './instagram.types';

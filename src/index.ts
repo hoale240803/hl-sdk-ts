@@ -28,7 +28,7 @@ export {
 } from './services/facebook';
 
 // ---------------------------------------------------------------------------
-// Instagram services (auth, media, post)
+// Instagram services (auth, media, post, analytics)
 // ---------------------------------------------------------------------------
 export {
   getOAuthUrl as getInstagramOAuthUrl,
@@ -38,6 +38,7 @@ export {
   publishContainer,
   getPostList as getInstagramPostList,
   updateCaption,
+  getPostInsights as getInstagramPostInsights,
 } from './services/instagram';
 
 // ---------------------------------------------------------------------------
@@ -99,6 +100,8 @@ export type {
   InstagramPost,
   UpdateCaptionParams,
   UpdateCaptionResult,
+  GetPostInsightsParams as InstagramGetPostInsightsParams,
+  GetPostInsightsResult as InstagramGetPostInsightsResult,
   InstagramErrorCode,
   InstagramApiErrorShape,
 } from './types/instagram';
